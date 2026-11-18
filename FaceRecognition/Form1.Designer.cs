@@ -1,38 +1,113 @@
-﻿namespace FaceRecognition;
-
-partial class Form1
+namespace FaceRecognition
 {
-    /// <summary>
-    ///  Required designer variable.
-    /// </summary>
-    private System.ComponentModel.IContainer components = null;
-
-    /// <summary>
-    ///  Clean up any resources being used.
-    /// </summary>
-    /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-    protected override void Dispose(bool disposing)
+    partial class Form1
     {
-        if (disposing && (components != null))
+        private System.ComponentModel.IContainer components = null;
+
+        protected override void Dispose(bool disposing)
         {
-            components.Dispose();
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
         }
-        base.Dispose(disposing);
+
+        #region Windows Form Designer generated code
+
+        private void InitializeComponent()
+        {
+            pbGoruntu = new PictureBox();
+            btnGoruntuSec = new Button();
+            btnKameraBaslat = new Button();
+            btnKameraDurdur = new Button();
+            lblDurum = new Label();
+            lblYuzSayisi = new Label();
+            ((System.ComponentModel.ISupportInitialize)pbGoruntu).BeginInit();
+            SuspendLayout();
+            //
+            // pbGoruntu
+            //
+            pbGoruntu.BorderStyle = BorderStyle.FixedSingle;
+            pbGoruntu.Location = new Point(12, 12);
+            pbGoruntu.Name = "pbGoruntu";
+            pbGoruntu.Size = new Size(640, 480);
+            pbGoruntu.SizeMode = PictureBoxSizeMode.Zoom;
+            pbGoruntu.TabIndex = 0;
+            pbGoruntu.TabStop = false;
+            //
+            // btnGoruntuSec
+            //
+            btnGoruntuSec.Location = new Point(668, 12);
+            btnGoruntuSec.Name = "btnGoruntuSec";
+            btnGoruntuSec.Size = new Size(230, 34);
+            btnGoruntuSec.TabIndex = 1;
+            btnGoruntuSec.Text = "Görüntü Seç";
+            btnGoruntuSec.UseVisualStyleBackColor = true;
+            //
+            // btnKameraBaslat
+            //
+            btnKameraBaslat.Location = new Point(668, 54);
+            btnKameraBaslat.Name = "btnKameraBaslat";
+            btnKameraBaslat.Size = new Size(230, 34);
+            btnKameraBaslat.TabIndex = 2;
+            btnKameraBaslat.Text = "Kamerayı Başlat";
+            btnKameraBaslat.UseVisualStyleBackColor = true;
+            //
+            // btnKameraDurdur
+            //
+            btnKameraDurdur.Location = new Point(668, 96);
+            btnKameraDurdur.Name = "btnKameraDurdur";
+            btnKameraDurdur.Size = new Size(230, 34);
+            btnKameraDurdur.TabIndex = 3;
+            btnKameraDurdur.Text = "Kamerayı Durdur";
+            btnKameraDurdur.UseVisualStyleBackColor = true;
+            //
+            // lblDurum
+            //
+            lblDurum.AutoSize = true;
+            lblDurum.Location = new Point(668, 190);
+            lblDurum.Name = "lblDurum";
+            lblDurum.Size = new Size(97, 20);
+            lblDurum.TabIndex = 5;
+            lblDurum.Text = "Durum: Hazır";
+            //
+            // lblYuzSayisi
+            //
+            lblYuzSayisi.AutoSize = true;
+            lblYuzSayisi.Location = new Point(668, 216);
+            lblYuzSayisi.Name = "lblYuzSayisi";
+            lblYuzSayisi.Size = new Size(124, 20);
+            lblYuzSayisi.TabIndex = 6;
+            lblYuzSayisi.Text = "Algılanan yüz: 0";
+            //
+            // Form1
+            //
+            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(912, 506);
+            Controls.Add(lblYuzSayisi);
+            Controls.Add(lblDurum);
+            Controls.Add(btnKameraDurdur);
+            Controls.Add(btnKameraBaslat);
+            Controls.Add(btnGoruntuSec);
+            Controls.Add(pbGoruntu);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+            Name = "Form1";
+            Text = "Yüz Algılama ve Tanıma";
+            ((System.ComponentModel.ISupportInitialize)pbGoruntu).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
+        }
+
+        #endregion
+
+        private PictureBox pbGoruntu;
+        private Button btnGoruntuSec;
+        private Button btnKameraBaslat;
+        private Button btnKameraDurdur;
+        private Label lblDurum;
+        private Label lblYuzSayisi;
     }
-
-    #region Windows Form Designer generated code
-
-    /// <summary>
-    ///  Required method for Designer support - do not modify
-    ///  the contents of this method with the code editor.
-    /// </summary>
-    private void InitializeComponent()
-    {
-        components = new System.ComponentModel.Container();
-        AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(800, 450);
-        Text = "Form1";
-    }
-
-    #endregion
 }
