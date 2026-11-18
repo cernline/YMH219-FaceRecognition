@@ -5,10 +5,18 @@ namespace FaceRecognition
 {
     public partial class Form1 : Form
     {
+        private YuzAlgilayici? algilayici;
 
         public Form1()
         {
             InitializeComponent();
+            AlgilayiciyiYukle();
+        }
+
+        private void AlgilayiciyiYukle()
+        {
+            string modelYolu = Path.Combine(Application.StartupPath, "Modeller", "haarcascade_frontalface_default.xml");
+            algilayici = new YuzAlgilayici(modelYolu);
         }
 
         // ---- Görüntü seçme ----
@@ -29,6 +37,7 @@ namespace FaceRecognition
                 return;
             }
 
+            YuzleriIsle(resim);
             GoruntuyuGoster(resim);
             lblDurum.Text = "Durum: " + Path.GetFileName(dosyaSec.FileName);
         }
@@ -39,6 +48,17 @@ namespace FaceRecognition
             Image? eski = pbGoruntu.Image;
             pbGoruntu.Image = goruntu.ToBitmap();
             eski?.Dispose();
+        }
+
+        // Bulunan her yüz dikdörtgenle işaretleniyor.
+        private void YuzleriIsle(Mat goruntu)
+        {
+            Rect[] yuzler = algilayici!.YuzleriBul(goruntu);
+            foreach (Rect yuz in yuzler)
+            {
+                Cv2.Rectangle(goruntu, yuz, Scalar.LimeGreen, 2);
+            }
+            lblYuzSayisi.Text = "Algılanan yüz: " + yuzler.Length;
         }
     }
 }
