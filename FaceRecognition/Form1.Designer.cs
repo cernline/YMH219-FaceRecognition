@@ -44,6 +44,7 @@ namespace FaceRecognition
             btnGoruntuSec.TabIndex = 1;
             btnGoruntuSec.Text = "Görüntü Seç";
             btnGoruntuSec.UseVisualStyleBackColor = true;
+            btnGoruntuSec.Click += btnGoruntuSec_Click;
             //
             // btnKameraBaslat
             //
