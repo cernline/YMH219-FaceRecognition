@@ -482,3 +482,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Yüz örnekleri kişisel veri olduğu için depoya eklenmiyor
+ornekler/

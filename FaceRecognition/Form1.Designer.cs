@@ -22,6 +22,7 @@ namespace FaceRecognition
             btnGoruntuSec = new Button();
             btnKameraBaslat = new Button();
             btnKameraDurdur = new Button();
+            btnOrnekEkle = new Button();
             lblDurum = new Label();
             lblYuzSayisi = new Label();
             tmrKamera = new System.Windows.Forms.Timer(components);
@@ -68,6 +69,16 @@ namespace FaceRecognition
             btnKameraDurdur.UseVisualStyleBackColor = true;
             btnKameraDurdur.Click += btnKameraDurdur_Click;
             //
+            // btnOrnekEkle
+            //
+            btnOrnekEkle.Location = new Point(668, 138);
+            btnOrnekEkle.Name = "btnOrnekEkle";
+            btnOrnekEkle.Size = new Size(230, 34);
+            btnOrnekEkle.TabIndex = 4;
+            btnOrnekEkle.Text = "Örnek Ekle";
+            btnOrnekEkle.UseVisualStyleBackColor = true;
+            btnOrnekEkle.Click += btnOrnekEkle_Click;
+            //
             // lblDurum
             //
             lblDurum.AutoSize = true;
@@ -98,6 +109,7 @@ namespace FaceRecognition
             ClientSize = new Size(912, 506);
             Controls.Add(lblYuzSayisi);
             Controls.Add(lblDurum);
+            Controls.Add(btnOrnekEkle);
             Controls.Add(btnKameraDurdur);
             Controls.Add(btnKameraBaslat);
             Controls.Add(btnGoruntuSec);
@@ -117,6 +129,7 @@ namespace FaceRecognition
         private Button btnGoruntuSec;
         private Button btnKameraBaslat;
         private Button btnKameraDurdur;
+        private Button btnOrnekEkle;
         private Label lblDurum;
         private Label lblYuzSayisi;
         private System.Windows.Forms.Timer tmrKamera;

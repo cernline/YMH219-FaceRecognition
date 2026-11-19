@@ -39,6 +39,7 @@ namespace FaceRecognition
             MessageBox.Show(mesaj, "Model Hatası");
             btnGoruntuSec.Enabled = false;
             btnKameraBaslat.Enabled = false;
+            btnOrnekEkle.Enabled = false;
             lblDurum.Text = "Durum: Model yüklenemedi";
             lblDurum.ForeColor = Color.Red;
         }
@@ -146,8 +147,18 @@ namespace FaceRecognition
             btnKameraBaslat.Enabled = !acik;
             btnKameraDurdur.Enabled = acik;
             btnGoruntuSec.Enabled = !acik;
+            btnOrnekEkle.Enabled = !acik;
             lblDurum.Text = acik ? "Durum: Kamera açık" : "Durum: Kamera kapalı";
             lblDurum.ForeColor = acik ? Color.Green : SystemColors.ControlText;
+        }
+
+        // ---- Örnekler ve tanıma ----
+
+        private void btnOrnekEkle_Click(object sender, EventArgs e)
+        {
+            string ornekKlasoru = Path.Combine(Application.StartupPath, "ornekler");
+            using OrnekEkleForm form = new OrnekEkleForm(algilayici!, ornekKlasoru);
+            form.ShowDialog(this);
         }
     }
 }
