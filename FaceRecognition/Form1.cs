@@ -19,7 +19,28 @@ namespace FaceRecognition
         private void AlgilayiciyiYukle()
         {
             string modelYolu = Path.Combine(Application.StartupPath, "Modeller", "haarcascade_frontalface_default.xml");
-            algilayici = new YuzAlgilayici(modelYolu);
+            try
+            {
+                algilayici = new YuzAlgilayici(modelYolu);
+            }
+            catch (FileNotFoundException)
+            {
+                ModelHatasi("Yüz algılama model dosyası bulunamadı:\n" + modelYolu);
+            }
+            catch (InvalidDataException)
+            {
+                ModelHatasi("Yüz algılama model dosyası okunamadı. Dosyanın bozuk olmadığından emin olun.");
+            }
+        }
+
+        // Model yüklenemezse yüz algılama gerektiren butonlar kapatılıyor.
+        private void ModelHatasi(string mesaj)
+        {
+            MessageBox.Show(mesaj, "Model Hatası");
+            btnGoruntuSec.Enabled = false;
+            btnKameraBaslat.Enabled = false;
+            lblDurum.Text = "Durum: Model yüklenemedi";
+            lblDurum.ForeColor = Color.Red;
         }
 
         // ---- Görüntü seçme ----
@@ -56,7 +77,12 @@ namespace FaceRecognition
         // Bulunan her yüz dikdörtgenle işaretleniyor.
         private void YuzleriIsle(Mat goruntu)
         {
-            Rect[] yuzler = algilayici!.YuzleriBul(goruntu);
+            if (algilayici == null)
+            {
+                return;
+            }
+
+            Rect[] yuzler = algilayici.YuzleriBul(goruntu);
             foreach (Rect yuz in yuzler)
             {
                 Cv2.Rectangle(goruntu, yuz, Scalar.LimeGreen, 2);
@@ -69,14 +95,30 @@ namespace FaceRecognition
         private void btnKameraBaslat_Click(object sender, EventArgs e)
         {
             kamera = new VideoCapture(0);
+            if (!kamera.IsOpened())
+            {
+                kamera.Dispose();
+                kamera = null;
+                MessageBox.Show("Kamera açılamadı. Kameranın takılı olduğundan ve başka bir uygulama tarafından kullanılmadığından emin olun.", "Kamera Hatası");
+                return;
+            }
+
             tmrKamera.Start();
             KameraDurumu(true);
         }
 
         private void tmrKamera_Tick(object sender, EventArgs e)
         {
-            if (kamera == null || !kamera.Read(kare) || kare.Empty())
+            if (kamera == null)
             {
+                return;
+            }
+
+            // Kamera çıkarılırsa ya da görüntü gelmezse kamera durduruluyor.
+            if (!kamera.Read(kare) || kare.Empty())
+            {
+                KamerayiDurdur();
+                MessageBox.Show("Kameradan görüntü alınamadı, kamera durduruldu.", "Kamera Hatası");
                 return;
             }
 

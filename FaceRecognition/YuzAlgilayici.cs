@@ -9,7 +9,26 @@ namespace FaceRecognition
 
         public YuzAlgilayici(string modelYolu)
         {
-            siniflandirici = new CascadeClassifier(modelYolu);
+            if (!File.Exists(modelYolu))
+            {
+                throw new FileNotFoundException("Model dosyası bulunamadı.", modelYolu);
+            }
+
+            // Dosya bozuksa OpenCV kendi hatasını fırlatıyor, anlaşılır bir hataya çevriliyor.
+            try
+            {
+                siniflandirici = new CascadeClassifier(modelYolu);
+            }
+            catch (OpenCVException)
+            {
+                throw new InvalidDataException("Model dosyası okunamadı.");
+            }
+
+            if (siniflandirici.Empty())
+            {
+                siniflandirici.Dispose();
+                throw new InvalidDataException("Model dosyası okunamadı.");
+            }
         }
 
         public Rect[] YuzleriBul(Mat goruntu)
