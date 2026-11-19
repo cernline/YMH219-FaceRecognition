@@ -6,10 +6,13 @@ namespace FaceRecognition
     public partial class Form1 : Form
     {
         private YuzAlgilayici? algilayici;
+        private VideoCapture? kamera;
+        private readonly Mat kare = new Mat();
 
         public Form1()
         {
             InitializeComponent();
+            KameraDurumu(false);
             AlgilayiciyiYukle();
         }
 
@@ -59,6 +62,50 @@ namespace FaceRecognition
                 Cv2.Rectangle(goruntu, yuz, Scalar.LimeGreen, 2);
             }
             lblYuzSayisi.Text = "Algılanan yüz: " + yuzler.Length;
+        }
+
+        // ---- Kamera ----
+
+        private void btnKameraBaslat_Click(object sender, EventArgs e)
+        {
+            kamera = new VideoCapture(0);
+            tmrKamera.Start();
+            KameraDurumu(true);
+        }
+
+        private void tmrKamera_Tick(object sender, EventArgs e)
+        {
+            if (kamera == null || !kamera.Read(kare) || kare.Empty())
+            {
+                return;
+            }
+
+            YuzleriIsle(kare);
+            GoruntuyuGoster(kare);
+        }
+
+        private void btnKameraDurdur_Click(object sender, EventArgs e)
+        {
+            KamerayiDurdur();
+        }
+
+        private void KamerayiDurdur()
+        {
+            tmrKamera.Stop();
+            kamera?.Release();
+            kamera?.Dispose();
+            kamera = null;
+            KameraDurumu(false);
+        }
+
+        // Kamera açıkken resim seçme kapatılıyor, durum etiketi güncelleniyor.
+        private void KameraDurumu(bool acik)
+        {
+            btnKameraBaslat.Enabled = !acik;
+            btnKameraDurdur.Enabled = acik;
+            btnGoruntuSec.Enabled = !acik;
+            lblDurum.Text = acik ? "Durum: Kamera açık" : "Durum: Kamera kapalı";
+            lblDurum.ForeColor = acik ? Color.Green : SystemColors.ControlText;
         }
     }
 }

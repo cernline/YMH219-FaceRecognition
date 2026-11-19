@@ -17,12 +17,14 @@ namespace FaceRecognition
 
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             pbGoruntu = new PictureBox();
             btnGoruntuSec = new Button();
             btnKameraBaslat = new Button();
             btnKameraDurdur = new Button();
             lblDurum = new Label();
             lblYuzSayisi = new Label();
+            tmrKamera = new System.Windows.Forms.Timer(components);
             ((System.ComponentModel.ISupportInitialize)pbGoruntu).BeginInit();
             SuspendLayout();
             //
@@ -54,6 +56,7 @@ namespace FaceRecognition
             btnKameraBaslat.TabIndex = 2;
             btnKameraBaslat.Text = "Kamerayı Başlat";
             btnKameraBaslat.UseVisualStyleBackColor = true;
+            btnKameraBaslat.Click += btnKameraBaslat_Click;
             //
             // btnKameraDurdur
             //
@@ -63,6 +66,7 @@ namespace FaceRecognition
             btnKameraDurdur.TabIndex = 3;
             btnKameraDurdur.Text = "Kamerayı Durdur";
             btnKameraDurdur.UseVisualStyleBackColor = true;
+            btnKameraDurdur.Click += btnKameraDurdur_Click;
             //
             // lblDurum
             //
@@ -81,6 +85,11 @@ namespace FaceRecognition
             lblYuzSayisi.Size = new Size(124, 20);
             lblYuzSayisi.TabIndex = 6;
             lblYuzSayisi.Text = "Algılanan yüz: 0";
+            //
+            // tmrKamera
+            //
+            tmrKamera.Interval = 33;
+            tmrKamera.Tick += tmrKamera_Tick;
             //
             // Form1
             //
@@ -110,5 +119,6 @@ namespace FaceRecognition
         private Button btnKameraDurdur;
         private Label lblDurum;
         private Label lblYuzSayisi;
+        private System.Windows.Forms.Timer tmrKamera;
     }
 }
