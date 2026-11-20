@@ -100,6 +100,10 @@ namespace FaceRecognition
                     TahminSonucu sonuc = tanima.Tahmin(goruntu, yuz);
                     yazi = sonuc.Etiket + " " + sonuc.Guven.ToString("F0");
                     lstSonuclar.Items.Add(sonuc.Etiket + "  (güven değeri: " + sonuc.Guven.ToString("F1") + ")");
+                    if (!sonuc.Tanindi)
+                    {
+                        renk = Scalar.Red;
+                    }
                 }
 
                 Cv2.Rectangle(goruntu, yuz, renk, kalinlik);
@@ -196,6 +200,12 @@ namespace FaceRecognition
             lblModel.Text = tanima.Egitildi
                 ? "Model: " + tanima.EtiketSayisi + " kişiyle eğitildi"
                 : "Model: Tanıma için en az iki kişinin örneği gerekiyor";
+        }
+
+        private void trbEsik_ValueChanged(object sender, EventArgs e)
+        {
+            tanima.Esik = trbEsik.Value;
+            lblEsik.Text = "Tanıma eşiği: " + trbEsik.Value;
         }
     }
 }

@@ -12,6 +12,9 @@ namespace FaceRecognition
         private readonly List<string> etiketler = new List<string>();
 
         public string OrnekKlasoru { get; }
+
+        // LBPH'nin verdiği değer bir uzaklık; bu eşiğin üstündeki tahminler kabul edilmiyor.
+        public double Esik { get; set; } = 110;
         public bool Egitildi => model != null;
         public int EtiketSayisi => etiketler.Count;
 
@@ -73,7 +76,11 @@ namespace FaceRecognition
         {
             using Mat hazir = YuzuHazirla(goruntu, yuz);
             model!.Predict(hazir, out int numara, out double guven);
-            return new TahminSonucu(etiketler[numara], guven);
+            if (guven > Esik)
+            {
+                return new TahminSonucu("Bilinmiyor", guven, false);
+            }
+            return new TahminSonucu(etiketler[numara], guven, true);
         }
 
         // Yüz bölgesi kesilip gri tona çevriliyor ve tüm örnekler aynı boyuta getiriliyor.
@@ -104,11 +111,13 @@ namespace FaceRecognition
     {
         public string Etiket { get; }
         public double Guven { get; }
+        public bool Tanindi { get; }
 
-        public TahminSonucu(string etiket, double guven)
+        public TahminSonucu(string etiket, double guven, bool tanindi)
         {
             Etiket = etiket;
             Guven = guven;
+            Tanindi = tanindi;
         }
     }
 }

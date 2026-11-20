@@ -28,8 +28,11 @@ namespace FaceRecognition
             lblModel = new Label();
             lblSonuclar = new Label();
             lstSonuclar = new ListBox();
+            lblEsik = new Label();
+            trbEsik = new TrackBar();
             tmrKamera = new System.Windows.Forms.Timer(components);
             ((System.ComponentModel.ISupportInitialize)pbGoruntu).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)trbEsik).BeginInit();
             SuspendLayout();
             //
             // pbGoruntu
@@ -125,6 +128,28 @@ namespace FaceRecognition
             lstSonuclar.Size = new Size(230, 104);
             lstSonuclar.TabIndex = 9;
             //
+            // lblEsik
+            //
+            lblEsik.AutoSize = true;
+            lblEsik.Location = new Point(668, 432);
+            lblEsik.Name = "lblEsik";
+            lblEsik.Size = new Size(124, 20);
+            lblEsik.TabIndex = 10;
+            lblEsik.Text = "Tanıma eşiği: 110";
+            //
+            // trbEsik
+            //
+            trbEsik.LargeChange = 10;
+            trbEsik.Location = new Point(668, 454);
+            trbEsik.Maximum = 200;
+            trbEsik.Minimum = 20;
+            trbEsik.Name = "trbEsik";
+            trbEsik.Size = new Size(230, 56);
+            trbEsik.TabIndex = 11;
+            trbEsik.TickFrequency = 10;
+            trbEsik.Value = 110;
+            trbEsik.ValueChanged += trbEsik_ValueChanged;
+            //
             // tmrKamera
             //
             tmrKamera.Interval = 33;
@@ -135,6 +160,8 @@ namespace FaceRecognition
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(912, 506);
+            Controls.Add(trbEsik);
+            Controls.Add(lblEsik);
             Controls.Add(lstSonuclar);
             Controls.Add(lblSonuclar);
             Controls.Add(lblModel);
@@ -150,6 +177,7 @@ namespace FaceRecognition
             Name = "Form1";
             Text = "Yüz Algılama ve Tanıma";
             ((System.ComponentModel.ISupportInitialize)pbGoruntu).EndInit();
+            ((System.ComponentModel.ISupportInitialize)trbEsik).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -166,6 +194,8 @@ namespace FaceRecognition
         private Label lblModel;
         private Label lblSonuclar;
         private ListBox lstSonuclar;
+        private Label lblEsik;
+        private TrackBar trbEsik;
         private System.Windows.Forms.Timer tmrKamera;
     }
 }
