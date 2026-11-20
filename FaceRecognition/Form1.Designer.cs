@@ -176,6 +176,7 @@ namespace FaceRecognition
             MaximizeBox = false;
             Name = "Form1";
             Text = "Yüz Algılama ve Tanıma";
+            FormClosing += Form1_FormClosing;
             ((System.ComponentModel.ISupportInitialize)pbGoruntu).EndInit();
             ((System.ComponentModel.ISupportInitialize)trbEsik).EndInit();
             ResumeLayout(false);

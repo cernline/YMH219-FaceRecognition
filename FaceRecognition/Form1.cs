@@ -207,5 +207,14 @@ namespace FaceRecognition
             tanima.Esik = trbEsik.Value;
             lblEsik.Text = "Tanıma eşiği: " + trbEsik.Value;
         }
+
+        // Kamera, model ve görüntü kaynakları form kapanırken serbest bırakılıyor.
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            KamerayiDurdur();
+            algilayici?.Dispose();
+            tanima.Dispose();
+            kare.Dispose();
+        }
     }
 }
