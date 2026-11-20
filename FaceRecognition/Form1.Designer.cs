@@ -26,6 +26,8 @@ namespace FaceRecognition
             lblDurum = new Label();
             lblYuzSayisi = new Label();
             lblModel = new Label();
+            lblSonuclar = new Label();
+            lstSonuclar = new ListBox();
             tmrKamera = new System.Windows.Forms.Timer(components);
             ((System.ComponentModel.ISupportInitialize)pbGoruntu).BeginInit();
             SuspendLayout();
@@ -106,6 +108,23 @@ namespace FaceRecognition
             lblModel.TabIndex = 7;
             lblModel.Text = "Model: Eğitilmedi";
             //
+            // lblSonuclar
+            //
+            lblSonuclar.AutoSize = true;
+            lblSonuclar.Location = new Point(668, 294);
+            lblSonuclar.Name = "lblSonuclar";
+            lblSonuclar.Size = new Size(129, 20);
+            lblSonuclar.TabIndex = 8;
+            lblSonuclar.Text = "Tanıma sonuçları:";
+            //
+            // lstSonuclar
+            //
+            lstSonuclar.FormattingEnabled = true;
+            lstSonuclar.Location = new Point(668, 318);
+            lstSonuclar.Name = "lstSonuclar";
+            lstSonuclar.Size = new Size(230, 104);
+            lstSonuclar.TabIndex = 9;
+            //
             // tmrKamera
             //
             tmrKamera.Interval = 33;
@@ -116,6 +135,8 @@ namespace FaceRecognition
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(912, 506);
+            Controls.Add(lstSonuclar);
+            Controls.Add(lblSonuclar);
             Controls.Add(lblModel);
             Controls.Add(lblYuzSayisi);
             Controls.Add(lblDurum);
@@ -143,6 +164,8 @@ namespace FaceRecognition
         private Label lblDurum;
         private Label lblYuzSayisi;
         private Label lblModel;
+        private Label lblSonuclar;
+        private ListBox lstSonuclar;
         private System.Windows.Forms.Timer tmrKamera;
     }
 }

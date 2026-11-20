@@ -87,6 +87,7 @@ namespace FaceRecognition
             }
 
             Rect[] yuzler = algilayici.YuzleriBul(goruntu);
+            lstSonuclar.Items.Clear();
             // Büyük resimler küçültülerek gösterildiği için çizgi ve yazı kalınlığı resmin boyutuna göre seçiliyor.
             int kalinlik = Math.Max(2, goruntu.Width / 300);
             double yaziBoyutu = Math.Max(0.7, goruntu.Width / 600.0);
@@ -97,7 +98,8 @@ namespace FaceRecognition
                 if (tanima.Egitildi)
                 {
                     TahminSonucu sonuc = tanima.Tahmin(goruntu, yuz);
-                    yazi = sonuc.Etiket;
+                    yazi = sonuc.Etiket + " " + sonuc.Guven.ToString("F0");
+                    lstSonuclar.Items.Add(sonuc.Etiket + "  (güven değeri: " + sonuc.Guven.ToString("F1") + ")");
                 }
 
                 Cv2.Rectangle(goruntu, yuz, renk, kalinlik);
