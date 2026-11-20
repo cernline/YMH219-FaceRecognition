@@ -80,6 +80,14 @@ Tanıma eşiği düşürüldüğünde eşiği geçemeyen yüzün Bilinmiyor olar
 
 ![Örnek ekleme](screenshots/ornek_ekle.png)
 
+## Kapsam ve Gizlilik
+
+Uygulama yalnızca ders kapsamında, izin alınmış gönüllü örneklerle ya da kişinin kendi fotoğraflarıyla kullanılmak için hazırlandı. Kimseyi izinsiz tanımak ya da izlemek için kullanılmamalı.
+
+Yüz örnekleri kişisel veri olduğu için depoya eklenmiyor; `ornekler` klasörü `.gitignore` içinde. Örnekler yalnızca uygulamanın çalıştığı bilgisayarda kalıyor ve `ornekler` klasörü silinerek kaldırılabiliyor.
+
+Ekran görüntüleri alınırken uygulamada gerçek kişilerin yüzleri yerine yapay zekâ ile üretilmiş temsili yüzler kullanıldı. Uygulama gerçek fotoğraflarla da aynı şekilde çalışıyor.
+
 ## Bilinen Sınırlamalar
 
 - Haar cascade modeli önden çekilmiş yüzlerde iyi çalışıyor; yüz yana dönükse ya da çok karanlıksa algılanmayabiliyor. Bazen yüz olmayan bir bölge de yüz sanılabiliyor.
