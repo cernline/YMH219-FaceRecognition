@@ -6,14 +6,17 @@ namespace FaceRecognition
     public partial class Form1 : Form
     {
         private YuzAlgilayici? algilayici;
+        private readonly YuzTanima tanima;
         private VideoCapture? kamera;
         private readonly Mat kare = new Mat();
 
         public Form1()
         {
             InitializeComponent();
+            tanima = new YuzTanima(Path.Combine(Application.StartupPath, "ornekler"));
             KameraDurumu(false);
             AlgilayiciyiYukle();
+            ModeliEgit();
         }
 
         private void AlgilayiciyiYukle()
@@ -75,7 +78,7 @@ namespace FaceRecognition
             eski?.Dispose();
         }
 
-        // Bulunan her yüz dikdörtgenle işaretleniyor.
+        // Bulunan her yüz dikdörtgenle işaretleniyor, model eğitildiyse tahmin edilen kişi yazılıyor.
         private void YuzleriIsle(Mat goruntu)
         {
             if (algilayici == null)
@@ -84,9 +87,25 @@ namespace FaceRecognition
             }
 
             Rect[] yuzler = algilayici.YuzleriBul(goruntu);
+            // Büyük resimler küçültülerek gösterildiği için çizgi ve yazı kalınlığı resmin boyutuna göre seçiliyor.
+            int kalinlik = Math.Max(2, goruntu.Width / 300);
+            double yaziBoyutu = Math.Max(0.7, goruntu.Width / 600.0);
             foreach (Rect yuz in yuzler)
             {
-                Cv2.Rectangle(goruntu, yuz, Scalar.LimeGreen, 2);
+                Scalar renk = Scalar.LimeGreen;
+                string yazi = "";
+                if (tanima.Egitildi)
+                {
+                    TahminSonucu sonuc = tanima.Tahmin(goruntu, yuz);
+                    yazi = sonuc.Etiket;
+                }
+
+                Cv2.Rectangle(goruntu, yuz, renk, kalinlik);
+                if (yazi != "")
+                {
+                    OpenCvSharp.Point konum = new OpenCvSharp.Point(yuz.X, Math.Max(yuz.Y - 10, 30));
+                    Cv2.PutText(goruntu, yazi, konum, HersheyFonts.HersheySimplex, yaziBoyutu, renk, kalinlik);
+                }
             }
             lblYuzSayisi.Text = "Algılanan yüz: " + yuzler.Length;
         }
@@ -156,9 +175,25 @@ namespace FaceRecognition
 
         private void btnOrnekEkle_Click(object sender, EventArgs e)
         {
-            string ornekKlasoru = Path.Combine(Application.StartupPath, "ornekler");
-            using OrnekEkleForm form = new OrnekEkleForm(algilayici!, ornekKlasoru);
+            using OrnekEkleForm form = new OrnekEkleForm(algilayici!, tanima.OrnekKlasoru);
             form.ShowDialog(this);
+            ModeliEgit();
+        }
+
+        private void ModeliEgit()
+        {
+            try
+            {
+                tanima.Egit();
+            }
+            catch (OpenCVException ex)
+            {
+                MessageBox.Show("Örneklerle model eğitilemedi: " + ex.Message, "Tanıma Hatası");
+            }
+
+            lblModel.Text = tanima.Egitildi
+                ? "Model: " + tanima.EtiketSayisi + " kişiyle eğitildi"
+                : "Model: Tanıma için en az iki kişinin örneği gerekiyor";
         }
     }
 }

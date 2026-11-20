@@ -57,24 +57,13 @@ namespace FaceRecognition
 
                 // Resimde birden fazla yüz varsa en büyüğü alınıyor.
                 Rect yuz = yuzler.OrderByDescending(r => r.Width * r.Height).First();
-                using Mat hazir = YuzuHazirla(resim, yuz);
+                using Mat hazir = YuzTanima.YuzuHazirla(resim, yuz);
                 Cv2.ImWrite(YeniDosyaYolu(klasor), hazir);
                 eklenen++;
             }
 
             lblBilgi.Text = dosyaSec.FileNames.Length + " resimden " + eklenen + " yüz örneği eklendi.";
             OrnekleriListele();
-        }
-
-        // Yüz bölgesi kesilip gri tona çevriliyor ve tüm örnekler aynı boyuta getiriliyor.
-        private static Mat YuzuHazirla(Mat goruntu, Rect yuz)
-        {
-            using Mat kesit = new Mat(goruntu, yuz);
-            Mat sonuc = new Mat();
-            Cv2.CvtColor(kesit, sonuc, ColorConversionCodes.BGR2GRAY);
-            Cv2.Resize(sonuc, sonuc, new OpenCvSharp.Size(100, 100));
-            Cv2.EqualizeHist(sonuc, sonuc);
-            return sonuc;
         }
 
         // Klasördeki dosyaların üzerine yazılmaması için sıradaki boş numara bulunuyor.

@@ -25,6 +25,7 @@ namespace FaceRecognition
             btnOrnekEkle = new Button();
             lblDurum = new Label();
             lblYuzSayisi = new Label();
+            lblModel = new Label();
             tmrKamera = new System.Windows.Forms.Timer(components);
             ((System.ComponentModel.ISupportInitialize)pbGoruntu).BeginInit();
             SuspendLayout();
@@ -97,6 +98,14 @@ namespace FaceRecognition
             lblYuzSayisi.TabIndex = 6;
             lblYuzSayisi.Text = "Algılanan yüz: 0";
             //
+            // lblModel
+            //
+            lblModel.Location = new Point(668, 242);
+            lblModel.Name = "lblModel";
+            lblModel.Size = new Size(230, 44);
+            lblModel.TabIndex = 7;
+            lblModel.Text = "Model: Eğitilmedi";
+            //
             // tmrKamera
             //
             tmrKamera.Interval = 33;
@@ -107,6 +116,7 @@ namespace FaceRecognition
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(912, 506);
+            Controls.Add(lblModel);
             Controls.Add(lblYuzSayisi);
             Controls.Add(lblDurum);
             Controls.Add(btnOrnekEkle);
@@ -132,6 +142,7 @@ namespace FaceRecognition
         private Button btnOrnekEkle;
         private Label lblDurum;
         private Label lblYuzSayisi;
+        private Label lblModel;
         private System.Windows.Forms.Timer tmrKamera;
     }
 }
